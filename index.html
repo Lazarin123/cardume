@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardume</title>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Cardume</h1>
+    <button id="theme" type="button" class="btn"></button>
+  </header>
+  <form id="new-card" class="composer">
+    <input name="title" aria-label="Título da tarefa" placeholder="O que precisa ser feito?" maxlength="120" required>
+    <select name="priority" aria-label="Prioridade"></select>
+    <button class="btn btn--primary">Criar card</button>
+  </form>
+  <main id="board" class="board"></main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

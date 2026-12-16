@@ -1,0 +1,78 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:root { @include theme(light); }
+:root[data-theme='dark'] { @include theme(dark); }
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $space * 1.5 $space;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 'Trebuchet MS', system-ui, sans-serif;
+}
+input, select, button { font: inherit; color: inherit; @include focus-ring; }
+input, select, .btn {
+  padding: .55rem .85rem;
+  border: 1px solid var(--surface);
+  border-radius: $radius;
+  background: var(--card);
+}
+button { cursor: pointer; }
+.btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 2.25rem; color: var(--accent); letter-spacing: -.02em; }
+
+.composer {
+  display: flex;
+  gap: $space * .5;
+  margin: $space 0 $space * 1.5;
+  input { flex: 1; min-width: 0; }
+  @include mobile { flex-direction: column; }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space;
+  @include mobile { grid-template-columns: 1fr; }
+}
+
+.column {
+  padding: $space * .75;
+  min-height: 16rem;
+  border: 2px dashed transparent;
+  border-radius: $radius * 2;
+  background: var(--surface);
+  transition: border-color .15s;
+
+  &--over { border-color: var(--accent); }
+  &__title { display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: $space * .75; }
+  &__count { color: var(--muted); }
+  &__list { list-style: none; padding: 0; display: grid; gap: $space * .6; }
+  &__empty { text-align: center; color: var(--muted); padding: $space * 2 0; }
+}
+
+// Signature shape: the card's corners swim like a fish pointing forward.
+.card {
+  padding: $space * .75;
+  border-left: 6px solid var(--priority);
+  border-radius: 4px $radius * 2.2 $radius * 2.2 4px;
+  background: var(--card);
+  cursor: grab;
+
+  @each $name, $color in $priorities {
+    &--#{"" + $name} { --priority: #{$color}; }
+  }
+  &--dragging { opacity: .4; transform: rotate(-2deg); cursor: grabbing; }
+  &__title { overflow-wrap: anywhere; margin-bottom: $space * .5; }
+  &__actions { display: flex; gap: $space * .25; }
+}
+
+.badge, .icon { border: 0; border-radius: 99px; background: transparent; }
+.badge { margin-right: auto; padding: 0 .65rem; border: 2px solid var(--priority); font-size: .8rem; }
+.icon { width: 2rem; height: 2rem; &:hover { background: var(--surface); } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

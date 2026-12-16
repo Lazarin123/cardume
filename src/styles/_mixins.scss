@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin theme($name) {
+  color-scheme: $name;
+  @each $token, $value in map.get($themes, $name) {
+    --#{"" + $token}: #{$value};
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint) { @content; }
+}
+
+@mixin focus-ring {
+  &:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+}

@@ -1,0 +1,8 @@
+$themes: (
+  light: (bg: #e7f0f2, surface: #cfdfe3, card: #ffffff, text: #102a35, muted: #48646e, accent: #0b6e7f, on-accent: #ffffff),
+  dark: (bg: #081c26, surface: #0f2a37, card: #173a49, text: #e6f4f4, muted: #9dbcc3, accent: #4fd1c5, on-accent: #062027),
+);
+$priorities: (low: #2f9e7a, medium: #e0a100, high: #e4572e);
+$space: 1rem;
+$radius: 10px;
+$breakpoint: 760px;
